@@ -185,7 +185,10 @@ if opt.flag_magnitude_only == 0 %
         [I_denoised_imag] = BM4D_PC(I_noisy_imag, Sigma_map_imag, glob_PSD_imag, PSD65_imag, opt.profile_bm4d);
         I_denoised_phase = atan2(I_denoised_imag, I_denoised);
         % Restore the removed phase, in case future processing needs it
-        I_denoised_phase = I_denoised_phase.*exp(1i*phs_removed);
+        %   NOTE: I disabled this, because it seems it actually introduces
+        %   phase error (based on tveddy tests, which show better
+        %   performance when this phase is not put back on)
+        %I_denoised_phase = I_denoised_phase.*exp(1i*phs_removed);
         clear phs_removed
         I_denoised = sqrt(I_denoised.^2 + I_denoised_imag.^2);
         clear I_denoised_imag
