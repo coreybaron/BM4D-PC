@@ -1,4 +1,4 @@
-function  img_rotated = perform_phase_stabilization(I_Mag,I_Phase,ARG)
+function  [img_rotated, phs_removed] = perform_phase_stabilization(I_Mag,I_Phase,ARG)
 
 %** Code based on the script of NORDIC
 
@@ -65,7 +65,9 @@ F = ifft(F, [], 1);
 F = ifft(F, [], 2);            % filtered image-domain estimate
 
 % --- remove dynamic residual filtered phase ---
-img_rotated = I_complex .* exp(-1i * angle(F));
+F = angle(F);
+img_rotated = I_complex .* exp(-1i * F);
+phs_removed = F;
 
 img_rotated(isnan(img_rotated)) = 0;
 

@@ -1,8 +1,8 @@
 
-function [I_noisy_phase_stab, I_noisy_phase_stab_imag] = dwi_prepareFiles(file_magn,file_phase,opt)
+function [I_noisy_phase_stab, I_noisy_phase_stab_imag, phs_removed] = dwi_prepareFiles(file_magn,file_phase,opt)
 
 
-
+phs_removed = [];
 fprintf('Preparing files ... \n')
 
 % Load the files
@@ -32,7 +32,7 @@ if isempty(file_phase)
     I_noisy_phase_stab = I_noisy_magn;
     I_noisy_phase_stab_imag = [];
 else
-    I_noisy_phase_stab = perform_phase_stabilization(I_noisy_magn,I_noisy_phase,opt);
+    [I_noisy_phase_stab, phs_removed] = perform_phase_stabilization(I_noisy_magn,I_noisy_phase,opt);
     clear I_noisy_magn I_noisy_phase
     I_noisy_phase_stab_imag = imag(I_noisy_phase_stab);
     I_noisy_phase_stab = real(I_noisy_phase_stab);
