@@ -1,4 +1,4 @@
-function I_denoised = denoise_BM4D_PC(file_magn,file_phase,opt)
+function I_denoised = denoise_BM4D_PC(file_magn,file_phase,opt,file_output)
 % ************************************************************************
 %  This function implements the denoising method BM4D-PC[1]
 %
@@ -26,6 +26,8 @@ function I_denoised = denoise_BM4D_PC(file_magn,file_phase,opt)
 %
 %             opt        : struct containing optional parameters. Please check scripts - (optional)
 %
+%             file_output: complete path and filename for output file (optional)
+%                           if not provided, files will be created in same directory as input.
 %
 % OUTPUT: 
 %
@@ -67,7 +69,11 @@ if isempty(file_magn)
     error('Please provide magnitude file path')
 end
 
-if ~exist('opt','var') || ~exist('opt.profile_bm4d','var')
+if ~exist('file_output','var')
+    file_output = [];
+end
+
+if ~exist('opt','var') || isempty(opt) || ~exist('opt.profile_bm4d','var')
     opt.profile_bm4d = 'np';
 end
 
@@ -215,9 +221,9 @@ end
 
 
 %% Save Denoised file 
-dwi_savefile(file_magn,I_denoised,0)
+dwi_savefile(file_magn,I_denoised,0,file_output)
 if save_phase
-    dwi_savefile(file_magn,I_denoised_phase,1)
+    dwi_savefile(file_magn,I_denoised_phase,1,file_output)
 end
 
 
